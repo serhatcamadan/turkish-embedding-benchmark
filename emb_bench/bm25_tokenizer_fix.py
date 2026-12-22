@@ -1,6 +1,6 @@
 """BM25 Turkce kucuk-harf duzeltmesi (bkz. ERRATA.md): yalniz BM25'i yeniden calistirir, raporu yeniden uretir.
   uv run python emb_bench/bm25_tokenizer_fix.py --dry-run   # hicbir dosyaya yazmaz; eski/yeni karsilastirmasi
-  uv run python emb_bench/bm25_tokenizer_fix.py             # uygular (once _backup_bm25_v1/ yedegi alir)
+  uv run python emb_bench/bm25_tokenizer_fix.py             # uygular (once archive/bm25_v1/ yedegi alir)
 Diger modellerin vektorlerine/sonuclarina dokunmaz; yalniz BM25 satirlari degisir, analiz ve rapor yeniden uretilir."""
 import argparse, csv, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
@@ -71,7 +71,7 @@ def main(dry):
         pr("\nDRY-RUN: hicbir dosya degistirilmedi. Uygulamak icin --dry-run olmadan calistir."); return
 
     # ---------------- UYGULA ----------------
-    bk = HERE / "_backup_bm25_v1"; bk.mkdir(exist_ok=True)
+    bk = HERE.parent / "archive" / "bm25_v1"; bk.mkdir(parents=True, exist_ok=True)
     for n in ["results.csv", "metrics_summary.json", "ablation_results.csv", "ablation_summary.json", "analysis.json", "latency.json", "latency_raw.csv", "MANIFEST.json", "FAZ7_ANALYSIS.md"]:
         if (HERE / n).exists() and not (bk / n).exists(): shutil.copy2(HERE / n, bk / n)
     if (INDEX_DIR / "bm25").exists() and not (bk / "bm25").exists(): shutil.copytree(INDEX_DIR / "bm25", bk / "bm25")
@@ -130,7 +130,7 @@ def main(dry):
     m = json.loads((HERE / "MANIFEST.json").read_text()); h = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
     m["bm25_tokenizer_fix"] = {"results_csv_sha256": h(HERE / "results.csv"), "analysis_json_sha256": h(HERE / "analysis.json"), "report_sha256": h(HERE.parent / "README.tr.md")}
     (HERE / "MANIFEST.json").write_text(json.dumps(m, ensure_ascii=False, indent=2))
-    pr("\nBITTI. Yedek: emb_bench/_backup_bm25_v1/. Metin/yorum bolumleri (BM25 sayilari) elle gozden gecirilmeli.")
+    pr("\nBITTI. Yedek: archive/bm25_v1/. Metin/yorum bolumleri (BM25 sayilari) elle gozden gecirilmeli.")
 
 
 if __name__ == "__main__":

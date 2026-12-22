@@ -12,7 +12,7 @@ Tokenizer BM25'in Faz 0'da yazılan karar kuralında belirtilmemişti (`models.t
 modelleri, vektörler ve diğer sonuçlar değişmez.
 
 **Dürüstlük notu:** Düzeltme sonuçları gördükten ve "BM25 muhtemelen iyileşir" beklentisiyle yapıldı. Parametre
-taraması yapılmadı (k1=1,5 / b=0,75 sabit, tek tokenizer değişikliği); eski sonuçlar `_backup_bm25_v1/` ve
+taraması yapılmadı (k1=1,5 / b=0,75 sabit, tek tokenizer değişikliği); eski sonuçlar [`archive/bm25_v1/`](../archive/bm25_v1/) ve
 `bm25_v1_summary.json` içinde korunuyor, raporda ikisi de belirtiliyor.
 
 **Etki (uygulandı, 25 soru):** hit@5 ve recall@5 değişmedi (0,56 → 0,56; hiçbir sorunun hit'i değişmedi);

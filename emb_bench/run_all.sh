@@ -10,7 +10,7 @@ ROOT="$(cd "$HERE/.." && pwd)"
 cd "$ROOT"
 E="emb_bench"
 run() { echo "=== $*"; uv run python "$E/$@"; }
-echo "=== scripts/download_sources.py"; uv run python scripts/download_sources.py   # PDF'ler indirilir/dogrulanir (2 tanesi elle)
+echo "=== scripts/download_sources.py"; uv run python scripts/download_sources.py   # PDF'ler indirilir/dogrulanir (1 tanesi elle)
 run faz0_build.py                      # chunks.jsonl + MANIFEST (hash dogrulanir)
 run faz2_truncation.py                 # kirpma olcumu
 run faz3_pilot.py                      # pilot assert'leri (gecmezse durur)

@@ -69,12 +69,20 @@ def xl(m, cross):
     return f"{sum(int(r['hit']) for r in rs)}/{len(rs)}"
 xtab = "| Model | cross-lingual questions (query language != document language) | same-language questions |\n|---|---|---|\n" + "".join(f"| {NAME[m]} | {xl(m, True)} | {xl(m, False)} |\n" for m in ORDER)
 mr = AN["eslesmeli_mrr"]["e5-base -> bge-m3"]; sc = AN["skor_esigi"]
+def hit_pair(a, b):
+    A = {r["question_id"]: float(r["hit"]) for r in R if r["model"] == a}; Bm = {r["question_id"]: float(r["hit"]) for r in R if r["model"] == b}
+    q = sorted(A); dd = np.array([Bm[x] - A[x] for x in q]); rng = np.random.default_rng(17)
+    bs = np.array([dd[rng.integers(0, len(dd), len(dd))].mean() for _ in range(10000)])
+    lo, hi = np.percentile(bs, [2.5, 97.5]); return dd.sum(), lo, hi
+hp = hit_pair("e5-base", "bge-m3")
+
 e5r, bgr = ST["e5-base"]["peak_rss_mb"] / 1000, ST["bge-m3"]["peak_rss_mb"] / 1000
 fix = {k: v for k, v in V1.items()}
 
 (H.parent / "README.md").write_text(f"""# Turkish/English embedding benchmark on a small RAG corpus
 
 > Turkish version: [README.tr.md](README.tr.md)
+> Blog post (Turkish): [25 soruyla dört embedding modelini yarıştırdım — birinci çıkmadı](https://medium.com/@serhatcamadan/25-soruyla-d%C3%B6rt-embedding-modelini-yar%C4%B1%C5%9Ft%C4%B1rd%C4%B1m-birinci-%C3%A7%C4%B1kmad%C4%B1-4d7d7c55f345)
 
 **Question.** Which embedding model should a small Turkish/English RAG system use, and can a tiny, honest test set tell the candidates apart?
 
@@ -95,7 +103,7 @@ fix = {k: v for k, v in V1.items()}
 Cells show n. One question moves hit@5 by 4 points overall, 6.25 (TR), 11.1 (EN).
 
 {quality}
-recall@5 equals hit@5 everywhere except bge-m3 on q10 (0.5, a two-page gold label).
+recall@5 equals hit@5 everywhere except bge-m3 on q10 (0.5, a two-page gold label). That is why differences in the text are quoted in recall@5 (the decision rule's primary metric; e.g. +8.5 vs MiniLM, +2.5 vs e5) while the table cells count hits (18, 15, 9; differences +9 and +3).
 
 {cost}
 Latency = embedding + search (search: < 0.5 ms for local models, 1.2-1.5 ms OpenAI, 2-5 ms BM25; OpenAI includes the network). 5 warm-up calls excluded, 25 questions x 20 repetitions, single run. BM25 latency was re-measured on battery after the tokenizer fix; other rows were plugged in.
@@ -111,7 +119,7 @@ No ablation passed the decision rule.
 ## Findings
 1. **MiniLM's gap is real** and concentrated in Turkish questions (TR hit@5 {cell('minilm-l12', 'tr')}).
 2. **Truncation does not explain it.** 41% of chunks exceed MiniLM's 128-token limit, but only 1 of 25 answers lies in a truncated region. Restricting bge-m3 to 128 tokens changed hit/recall for **0/25** questions (top-5 lists differ for 16/25; MRR 0.508 -> 0.471, driven by two numeric-table questions).
-3. **The other four cannot be ranked.** bge-m3 is numerically ahead (hit@5 0.72) and best on cross-lingual questions (table below) and on separating unanswerable questions (AUC {d(sc['bge-m3']['AUC_answerable_vs_unanswerable'])} vs {d(sc['e5-base']['AUC_answerable_vs_unanswerable'])} for e5; only 5 unanswerable questions, very uncertain), but its recall lead over e5 is +2.5 questions with an interval touching 0. On the secondary metric MRR, bge-m3 beats e5 (+{d(mr['delta_ort'], 3)}, 95% CI [{d(mr['ci95'][0], 3)}, {d(mr['ci95'][1], 3)}]); MRR is not the primary metric and was not corrected for multiple comparisons, so this is a hint, not a tie-breaker.
+3. **The other four cannot be ranked.** bge-m3 is numerically ahead (hit@5 0.72) and best on cross-lingual questions (table below) and on separating unanswerable questions (AUC {d(sc['bge-m3']['AUC_answerable_vs_unanswerable'])} vs {d(sc['e5-base']['AUC_answerable_vs_unanswerable'])} for e5; only 5 unanswerable questions, very uncertain), but its lead over e5 is +2.5 questions in recall@5 (below the 3-question threshold) and +{hp[0]:.0f} in hit@5 (18 vs 15), where the first condition is met but the 95% interval [{d(hp[1], 3)}, {d(hp[2], 3)}] has its lower bound exactly at 0 - a borderline case that the rule does not count as real. On the secondary metric MRR, bge-m3 beats e5 (+{d(mr['delta_ort'], 3)}, 95% CI [{d(mr['ci95'][0], 3)}, {d(mr['ci95'][1], 3)}]); MRR is not the primary metric and was not corrected for multiple comparisons, so this is a hint, not a tie-breaker.
 4. **OpenAI** is best on English questions (8/9) but weak on Turkish (7/16), and its p95 latency (610 ms) exceeds the pre-set API limit.
 5. **BM25 is competitive** (hit@5 0.56) on a corpus full of article numbers and legal terms.
 6. **e5 prefixes:** dropping them on *both* sides changed nothing; forgetting only the *query* prefix cost 2 questions (0.60 -> 0.52; below the evidence threshold but directionally consistent).
@@ -123,12 +131,12 @@ No ablation passed the decision rule.
 ## Decision (pre-registered flow)
 1. Is the gap to the baseline above the noise limit? **Yes** for e5-base, bge-m3, OpenAI (not BM25).
 2. Latency / RAM / data permission? **OpenAI rejected** (p95 610 ms > 500 ms). e5-base and bge-m3 pass (local, p95 < 100 ms, public data).
-3. e5-base vs bge-m3 is noise, so the written tie-break applies: lower p95 latency -> **`intfloat/multilingual-e5-base`** (19.5 ms vs 62.4 ms).
+3. e5-base vs bge-m3 is noise (recall@5 +2.5 questions < 3; hit@5 +3 but the interval's lower bound is exactly 0, a borderline case), so the written tie-break applies: lower p95 latency -> **`intfloat/multilingual-e5-base`** (19.5 ms vs 62.4 ms).
 
 The rule broke the tie by latency; the practical advantage is RAM ({d(e5r, 1)} GB vs {d(bgr, 1)} GB peak), relevant for a small VPS. Use prefixes consistently. `bge-m3` is a reasonable *deliberate deviation* if cross-lingual quality or hybrid sparse+dense retrieval matters more.
 
 ## Checks and errata
-- **BM25 tokenizer bug (fixed):** Python's `"İ".lower()` yields `i` + a combining dot, which `\\w` treats as a word boundary, so `İlgili` became `i` + `lgili` (610/2867 chunks affected). After the fix hit@5 is unchanged ({d(fix['overall']['hit@5'])}); MRR {d(fix['overall']['mrr'], 3)} -> {cell('bm25', key='mrr')}. The fix was made after seeing results, with no parameter tuning; old results are kept in [emb_bench/_backup_bm25_v1/](emb_bench/_backup_bm25_v1). See [emb_bench/ERRATA.md](emb_bench/ERRATA.md).
+- **BM25 tokenizer bug (fixed):** Python's `"İ".lower()` yields `i` + a combining dot, which `\\w` treats as a word boundary, so `İlgili` became `i` + `lgili` (610/2867 chunks affected). After the fix hit@5 is unchanged ({d(fix['overall']['hit@5'])}); MRR {d(fix['overall']['mrr'], 3)} -> {cell('bm25', key='mrr')}. The fix was made after seeing results, with no parameter tuning; old results are kept in [archive/bm25_v1/](archive/bm25_v1). See [emb_bench/ERRATA.md](emb_bench/ERRATA.md).
 - **Exact vs Chroma HNSW (e5-base):** hit/recall/MRR identical; top-5 lists identical for {HN['ayni_top5_liste_sirasiyla']}/25 questions; on 1 question HNSW returned only 1 of the exact top-5, and this varied between runs (4 of 5 runs). Exact search is used for all results. ([emb_bench/hnsw_check.json](emb_bench/hnsw_check.json))
 - **Reproduction check:** `run_all.sh` was rerun from scratch twice (clean index directories, the second time from a clean copy of this repository with freshly downloaded sources). All local-model and BM25 results, truncation, ablation and analysis outputs were identical. **OpenAI rows are not bit-reproducible:** the API returns vectors that differ in the 4th decimal between calls, which can flip near-ties in the ranking (e.g. q16: chunk scores 0.6588 / 0.6586 / 0.6586; first-correct-rank 3 -> 4). In the second rerun this moved OpenAI MRR from 0.383 to 0.380 (hit@5 / recall@5 unchanged). Treat OpenAI MRR as +/-0.005.
 - **TR-MTEB consistency was not checked.** Do not read this study as agreeing or disagreeing with TR-MTEB.
@@ -145,11 +153,11 @@ The rule broke the tie by latency; the practical advantage is RAM ({d(e5r, 1)} G
 ```bash
 uv sync
 cp .env.example .env                                  # add OPENAI_API_KEY (only needed for the OpenAI row)
-uv run python scripts/download_sources.py             # downloads + verifies 10/12 PDFs; 2 must be placed in data/ by hand
+uv run python scripts/download_sources.py             # downloads + verifies 11/12 PDFs; 1 must be placed in data/ by hand
 bash emb_bench/run_all.sh                             # ~20 min, ~$0.01; ALLOW_BATTERY=1 if unplugged, SKIP_LATENCY=1 to skip latency
 ```
 - OpenAI results are reproducible only up to the API's non-determinism (see "Reproduction check").
-- **Two documents are manual:** `kvkk_kanun_6698.pdf` and `kvkk_mobil_iletisim_rehberi.pdf` (no stable official URL could be verified). Their sha256 are in `sources.yaml`. Gold labels are page numbers, so the files must match; `run_all.sh` stops at a chunk-hash check otherwise.
+- **One document is manual:** `kvkk_mobil_iletisim_rehberi.pdf` (no stable official URL could be verified; it is a distractor document, but part of the corpus). Its sha256 is in `sources.yaml`. The Turkish law text (`kvkk_kanun_6698.pdf`) is downloaded from [mevzuat.gov.tr](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf) and matched the reference file byte for byte; since that site serves the *current* consolidated text, the checksum will stop matching if the law is amended again. Gold labels are page numbers, so the files must match; `run_all.sh` stops at a chunk-hash check otherwise.
 - `emb_bench/*.md` (FAZ*.md, DECISION_RULE.md, ...) are the working logs of this study, written in Turkish; they mention an earlier harness and course "days" from the author's own repository, which is not part of this repo.
 - Regenerate this README: `uv run python emb_bench/make_readme.py` (Turkish: `make_report.py`).
 

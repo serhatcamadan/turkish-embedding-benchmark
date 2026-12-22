@@ -1,6 +1,6 @@
 # Source documents. Files are NOT distributed in this repo (copyright); `scripts/download_sources.py` fetches / verifies them.
 # Exact reproduction needs byte-identical (or at least text-identical) files, because gold labels are (document, page) pairs.
-# `url: null` entries must be obtained manually; put the file in data/ under `file` name. The script then verifies sha256.
+# `url: null` entries (only the KVKK mobile-communications guide) must be obtained manually; put the file in data/ under `file` name. The script then verifies sha256.
 # bytes_sha256 = sha256 of the file; text_sha256 = sha256 of normalized per-page text (see scripts/download_sources.py).
 sources:
   - file: attention_is_all_you_need.pdf
@@ -54,12 +54,12 @@ sources:
   - file: kvkk_kanun_6698.pdf
     title: "6698 sayılı Kişisel Verilerin Korunması Kanunu (7499 sayılı Kanun değişiklikleriyle işlenmiş metin, 21 sayfalık çıktı)"
     publisher: "Turkish legislation (public)"
-    url: null
+    url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf"
     n_pages: 21
     size_mb: 0.47
     bytes_sha256: 1ad27253b0068d4c3d991b92b68c6bc1104439430160f4350a3f04fbb211f2b5
     text_sha256: ba94017b5fec4338c72a6830a9f5c4f920f28ad4cc3cba81f7e8c1e2e70fcc1d
-    manual_hint: "Obtain the consolidated Turkish text of Law No. 6698 (as amended by Law No. 7499, March 2024) from an official source (e.g. kvkk.gov.tr or mevzuat.gov.tr); the reference file is a 21-page PDF printout. Pagination matters: gold labels are page numbers."
+    note: "mevzuat.gov.tr serves the CURRENT consolidated text. If the law is amended again, the checksum below will stop matching: the reference file is the 21-page version incorporating Law No. 7499 (March 2024). Gold labels are page numbers, so a different layout would not be comparable."
   - file: kvkk_mobil_iletisim_rehberi.pdf
     title: "KVKK — Mobil Elektronik Haberleşme Hizmetleri Kapsamında Kişisel Verilerin İşlenmesine İlişkin İyi Uygulamalar Rehberi (Aralık 2026)"
     publisher: "KVKK (public guide)"
@@ -68,7 +68,7 @@ sources:
     size_mb: 3.63
     bytes_sha256: 2812e991bbe5f0b0b333683073f3f2d9fc6ec6201288cec3093d812deb1ef62c
     text_sha256: 8a7304bf3f7729bdd85496880b39b3bfcd8644ca50b7d19be495de53ce0bfb0a
-    manual_hint: "Obtain the KVKK 'Good Practices Guide on Processing of Personal Data within Mobile Electronic Communications Services' (Dec 2026) from kvkk.gov.tr; the reference file has 147 pages. This file is a distractor document (no gold labels point to it) but it is part of the 2867-chunk corpus."
+    manual_hint: "Obtain the KVKK 'Good Practices Guide on Processing of Personal Data within Mobile Electronic Communications Services' (Dec 2026) from the guides section of kvkk.gov.tr (no stable direct URL could be verified); the reference file has 147 pages. This file is a distractor document (no gold labels point to it) but it is part of the 2867-chunk corpus."
   - file: lora_low_rank_adaptation.pdf
     title: "Hu et al., 2021 — LoRA (arXiv v2)"
     publisher: "arXiv"

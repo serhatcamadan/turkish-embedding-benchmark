@@ -18,7 +18,7 @@ data/*
 emb_bench/chunks.jsonl
 emb_bench/chunks_short.jsonl
 emb_bench/index/
-emb_bench/_backup_bm25_v1/bm25/
+archive/bm25_v1/bm25/
 *.pkl
 chroma_db/
 

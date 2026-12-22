@@ -7,5 +7,5 @@ uv run python scripts/download_sources.py            # downloads and verifies wh
 uv run python scripts/download_sources.py --verify-only
 ```
 
-10 of the 12 documents are downloaded from their official URLs (listed with checksums in `sources.yaml`).
-2 must be placed here manually (`kvkk_kanun_6698.pdf`, `kvkk_mobil_iletisim_rehberi.pdf`); the script verifies them by checksum.
+11 of the 12 documents are downloaded from their official URLs (listed with checksums in `sources.yaml`).
+1 must be placed here manually (`kvkk_mobil_iletisim_rehberi.pdf`); the script verifies it by checksum.

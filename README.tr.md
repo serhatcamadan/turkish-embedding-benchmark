@@ -1,9 +1,10 @@
 > English version: [README.md](README.md)
+> Blog yazısı (Türkçe): [25 soruyla dört embedding modelini yarıştırdım — birinci çıkmadı](https://medium.com/@serhatcamadan/25-soruyla-d%C3%B6rt-embedding-modelini-yar%C4%B1%C5%9Ft%C4%B1rd%C4%B1m-birinci-%C3%A7%C4%B1kmad%C4%B1-4d7d7c55f345)
 
 # Türkçe/İngilizce embedding karşılaştırması — küçük bir RAG korpusunda
 
 **Kısa sonuç.** 25 soruluk (16 TR, 9 EN) küçük bir setde, bir *paraphrase* modeli olan MiniLM, üç retrieval
-modelinin (e5-base, bge-m3, OpenAI) **gerçekten gerisinde** (eşli bootstrap, +6…+8,5 soru). e5-base, bge-m3,
+modelinin (e5-base, bge-m3, OpenAI) **gerçekten gerisinde** (eşli bootstrap, recall@5'te +6…+8,5 soru; hit@5'te +6…+9). e5-base, bge-m3,
 OpenAI ve BM25 arasında ise **fark bulunamadı**: tüm farklar tek-iki soruluk gürültü bandında. "Fark bulunamadı"
 bu çalışmanın sonuçlarından biridir; küçük n yüzünden "yok" demek de değildir.
 
@@ -27,7 +28,7 @@ Hücrelerde parantez içi n verilmiştir (hit: isabet/soru sayısı). 1 soru = 4
 
 **BM25 tokenizer düzeltmesi** (`emb_bench/ERRATA.md`, E1): ilk sürümde Türkçe `İ`/`ı` küçük harfe yanlış dönüşüyordu (`İlgili` → `i`+`lgili`, 610/2867 chunk etkilendi). Tabloda düzeltilmiş sürüm var. Önceki (hatalı) sürüm: hit@5 0,56 (değişmedi), MRR 0,397 → 0,423; TR MRR 0,339 → 0,380, EN MRR 0,500 (aynı). Hiçbir sorunun hit'i değişmedi, 6/25 soruda ilk doğru chunk sırası değişti. Düzeltme sonuçlar görüldükten sonra, iyileşme beklentisiyle yapıldı (parametre taraması yok).
 
-recall@5 ≈ hit@5: yalnızca bge-m3'te q10 için 0,5 (çok-sayfalı altın etiket).
+recall@5 ≈ hit@5: yalnızca bge-m3'te q10 için 0,5 (çok-sayfalı altın etiket). Bu yüzden metindeki farklar recall@5 üzerinden (kuralın birincil metriği; örn. MiniLM → bge-m3 +8,5, e5 → bge-m3 +2,5), tablodaki hücreler ise hit sayısıdır (18, 15, 9; farklar +9 ve +3).
 
 | Model | Boyut | max_seq | Lisans | Sorgu p50 / p95 (ms, n=500) | Kırpılan chunk (n=2867) | Ingest süresi (yerel: CPU; OpenAI: API) | Tepe RAM | Index | Maliyet (2867 chunk) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -81,7 +82,7 @@ MiniLM'in geride kalması en sağlam bulgu ve ağırlıkla Türkçe sorularda (T
 açıklanamıyor: chunk'ların %41'i 128 token'da kırpılıyor ama cevap yalnızca 1/25 soruda kırpılan bölgede kalıyor ve
 bge-m3'ü 128 token'a kısıtlamak hit/recall'u hiçbir soruda değiştirmedi (yalnızca sıralamayı: MRR 0,508 → 0,471, iki tablo sorusunda). Dört güçlü aday arasında (e5-base, bge-m3, OpenAI, BM25) sıralama
 yapılamıyor: sayısal olarak bge-m3 önde (hit 0,72) ve çapraz-dilli sorularda belirgin en sağlam (7/11; diğerleri 2–6/11),
-"cevap yok" ayrımında da en iyi (AUC 0,94; yalnızca 5 cevapsız soruya dayanıyor, çok belirsiz), ama e5'e recall farkı yalnızca +2,5 soru ve aralık 0'a değiyor. **İkincil metrik MRR'da ise bge-m3'ün e5'e üstünlüğü (+0,149, %95 aralık [0,025; 0,290]) aralığı 0'ın dışında tutuyor:** doğru chunk'ı daha üst sıraya koyuyor. Bu birincil metrik (recall) değil ve MRR için 10 çifte düzeltme uygulanmadı; bu yüzden eşitliği bozan bir bulgu değil, e5 ile bge-m3 arasında destekleyici bir ipucu. OpenAI İngilizce
+"cevap yok" ayrımında da en iyi (AUC 0,94; yalnızca 5 cevapsız soruya dayanıyor, çok belirsiz), ama e5'e farkı kuralın birincil metriği recall@5'te yalnızca +2,5 soru (3 soru eşiğinin altında) ve aralık 0'a değiyor; hit@5'te +3 soru (18 − 15) ve aralık [0,000; 0,280]: ilk şart sağlanıyor ama alt sınır tam 0'da, yani sınırda (kurala göre yine "gerçek" değil). **İkincil metrik MRR'da ise bge-m3'ün e5'e üstünlüğü (+0,149, %95 aralık [0,025; 0,290]) aralığı 0'ın dışında tutuyor:** doğru chunk'ı daha üst sıraya koyuyor. Bu birincil metrik (recall) değil ve MRR için 10 çifte düzeltme uygulanmadı; bu yüzden eşitliği bozan bir bulgu değil, e5 ile bge-m3 arasında destekleyici bir ipucu. OpenAI İngilizce
 sorularda en iyi (8/9) ama Türkçede zayıf (7/16) ve p95 gecikmesi (610 ms) önceden belirlenen 500 ms API sınırını aşıyor.
 BM25'in embedding'siz olarak e5 ve OpenAI ile aynı bantta kalması, bu korpusta (madde numarası, terim) sözcüksel
 eşleşmenin güçlü olduğunu gösteriyor (ilk BM25 sürümündeki Türkçe `İ`/`ı` tokenizer hatası düzeltildi: hit@5 değişmedi, yalnızca MRR 0,397 → 0,423; yani bu bulgu bir tokenizer artefaktı değil). İki yanlış-etiketli soru (q17, q19: aynı içerik başka bir KVKK belgesinde de var) skorları
@@ -100,10 +101,10 @@ eşleşmenin güçlü olduğunu gösteriyor (ilk BM25 sürümündeki Türkçe `�
 ## Karar (önceden yazılmış akışa göre)
 1. **Baseline'dan fark gürültü sınırının üstünde mi?** Evet: e5-base, bge-m3, OpenAI, MiniLM'i gerçekten geçiyor (BM25 geçmiyor).
 2. **Gecikme/RAM/veri izni uygun mu?** OpenAI **elendi** (p95 610 ms > 500 ms sınırı). e5-base ve bge-m3 uygun (yerel, p95 < 100 ms, kamuya açık veri; veri dışarı çıkmıyor).
-3. Kalan iki aday arasındaki fark gürültü → `DECISION_RULE.md` eşitlik sırası: **daha düşük p95 gecikme → e5-base (19,5 ms) < bge-m3 (62,4 ms).**
+3. Kalan iki aday arasındaki fark gürültü (recall@5 +2,5 soru < 3; hit@5 +3 soru ama aralık alt sınırı tam 0: sınırda) → `DECISION_RULE.md` eşitlik sırası: **daha düşük p95 gecikme → e5-base (19,5 ms) < bge-m3 (62,4 ms).**
 
 **Seçilen model: `intfloat/multilingual-e5-base`.** Gerekçe: baseline'ı gerçekten geçiyor, bge-m3 ile ayırt edilemiyor,
-3,2x daha düşük p95 gecikme, ~1,7x daha az RAM, ~3x daha hızlı ingest (768 boyut, 512 token). **Kural eşitliği gecikmeyle bozdu; pratik avantaj RAM'de:** tepe RAM 2,1 GB (e5-base) karşı 3,4 GB (bge-m3); hedef ortam zayıf bir VPS olduğu için bu fark, kalite farkı ayırt edilemezken belirleyici. **Dikkat:** sorgu ve
+3,2x daha düşük p95 gecikme, 1,66x daha az RAM, ~3x daha hızlı ingest (768 boyut, 512 token). **Kural eşitliği gecikmeyle bozdu; pratik avantaj RAM'de:** tepe RAM 2,1 GB (e5-base) karşı 3,4 GB (bge-m3); hedef ortam zayıf bir VPS olduğu için bu fark, kalite farkı ayırt edilemezken belirleyici. **Dikkat:** sorgu ve
 pasaj önekleri (`query: `/`passage: `) tutarlı kullanılmalı: yalnızca sorgu önekini unutmak hit'i 0,60 → 0,52 düşürdü
 (−2 soru, kanıt eşiğinin altında ama yönü tutarlı). **bge-m3 yakın alternatif:** çapraz-dilli sorularda, MRR'da
 (+0,149, aralık 0'ı dışlıyor) ve "cevap yok" ayrımında üstün; hybrid (bge-m3 sparse) veya 1024-boyut deneyi gerekiyorsa
@@ -124,7 +125,7 @@ onunla çalışmak makul bir **bilinçli sapma** olur, ama bu çalışmanın ön
 ```bash
 # .env.example'ı .env olarak kopyalayıp OPENAI_API_KEY girin (yalnızca OpenAI satırı için), sonra:
 uv sync
-uv run python scripts/download_sources.py   # 10/12 PDF'i indirir ve doğrular; 2'si elle konur (sources.yaml)
+uv run python scripts/download_sources.py   # 11/12 PDF'i indirir ve doğrular; 1'i elle konur (sources.yaml)
 bash emb_bench/run_all.sh                           # ~20 dk, ~0,01 $ ; fişte değilse ALLOW_BATTERY=1
 uv run python emb_bench/make_report.py              # bu dosyayı ham sonuçlardan üretir
 ```
