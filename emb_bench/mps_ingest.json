@@ -1,0 +1,17 @@
+{
+  "power": "AC",
+  "batch": 32,
+  "n_chunks": 2867,
+  "minilm-l12": {
+    "mps_s": 8.6,
+    "mps_chunk_per_s": 333.4
+  },
+  "e5-base": {
+    "mps_s": 40.7,
+    "mps_chunk_per_s": 70.4
+  },
+  "bge-m3": {
+    "mps_s": 158.0,
+    "mps_chunk_per_s": 18.1
+  }
+}

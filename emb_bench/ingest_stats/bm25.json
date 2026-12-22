@@ -1,0 +1,16 @@
+{
+  "encode_s": 0.05,
+  "wait_s": 0.0,
+  "api_tokens": 0,
+  "runs": 2,
+  "peak_rss_mb": 96.0,
+  "model_id": "bm25",
+  "device": "api",
+  "power": "BATARYA",
+  "batch_size": 128,
+  "n_chunks": 2867,
+  "index_mb": 1.98,
+  "load_s": 0.0,
+  "chunk_per_s_net": 57340.0,
+  "chunk_per_s_toplam": 57340.0
+}

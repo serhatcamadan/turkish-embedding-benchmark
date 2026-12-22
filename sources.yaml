@@ -1,0 +1,103 @@
+# Source documents. Files are NOT distributed in this repo (copyright); `scripts/download_sources.py` fetches / verifies them.
+# Exact reproduction needs byte-identical (or at least text-identical) files, because gold labels are (document, page) pairs.
+# `url: null` entries must be obtained manually; put the file in data/ under `file` name. The script then verifies sha256.
+# bytes_sha256 = sha256 of the file; text_sha256 = sha256 of normalized per-page text (see scripts/download_sources.py).
+sources:
+  - file: attention_is_all_you_need.pdf
+    title: "Vaswani et al., 2017 — Attention Is All You Need (arXiv v7)"
+    publisher: "arXiv"
+    url: "https://arxiv.org/pdf/1706.03762v7"
+    n_pages: 15
+    size_mb: 2.22
+    bytes_sha256: bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697
+    text_sha256: 6bd3d115dda0f41dba2b6b25bc0f975fa01aa6eec7a6978707fd4b1f96f85339
+  - file: chinchilla_compute_optimal.pdf
+    title: "Hoffmann et al., 2022 — Chinchilla / Training Compute-Optimal LLMs (arXiv v1)"
+    publisher: "arXiv"
+    url: "https://arxiv.org/pdf/2203.15556v1"
+    n_pages: 36
+    size_mb: 6.0
+    bytes_sha256: 3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4
+    text_sha256: 5a5b88b01279a9143296a670911a35fa53eece557ae707bfe3b7dc5980ea8cd8
+  - file: gpt3_few_shot_learners.pdf
+    title: "Brown et al., 2020 — Language Models are Few-Shot Learners (arXiv v4)"
+    publisher: "arXiv"
+    url: "https://arxiv.org/pdf/2005.14165v4"
+    n_pages: 75
+    size_mb: 6.77
+    bytes_sha256: 97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83
+    text_sha256: b576a06ffbf8b5dea1af5fd7abd7ecb65452c0e6e5bd05e298504da4f514b6a7
+  - file: instructgpt_rlhf.pdf
+    title: "Ouyang et al., 2022 — InstructGPT (arXiv v1)"
+    publisher: "arXiv"
+    url: "https://arxiv.org/pdf/2203.02155v1"
+    n_pages: 68
+    size_mb: 1.8
+    bytes_sha256: c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98
+    text_sha256: 9eb7d3dc3c92cd06ee872fe4d180c18ad76b62adeceb3f7d19fdcff9c160a58c
+  - file: kvkk_gerekce_ve_terimler_sozlugu.pdf
+    title: "Madde ve Gerekçesi ile KVKK Bilgi Notu ve Terimler Sözlüğü"
+    publisher: "KVKK (public guide)"
+    url: "https://www.kvkk.gov.tr/Icerik/5388/Madde-ve-Gerekcesi-ile-Kisisel-Verilerin-Korunmasi-Kanunu-Bilgi-Notu-ve-Kisisel-Verilerin-Korunmasina-Iliskin-Terimler-Sozlugu"
+    n_pages: 134
+    size_mb: 13.72
+    bytes_sha256: 755b860d4db1d7ae383f8d6b6a88cb28fdde60a40e276401ddfe9ea78c9025df
+    text_sha256: 729ffc004f497fb7928c6d5de5dafd1a515ee5d58fbe8eaa38677cf4173aad7c
+  - file: kvkk_hak_ve_yukumlulukler.pdf
+    title: "KVKK Yayınları No: 104 — Kanun Kapsamındaki Hak ve Yükümlülükler (2025)"
+    publisher: "KVKK (public guide)"
+    url: "https://www.kvkk.gov.tr/Icerik/4192/Kanun-Kapsamindaki-Hak-ve-Yukumlulukler"
+    n_pages: 20
+    size_mb: 0.93
+    bytes_sha256: acabd82625ae8236e979dbb31c453d7aa094d26c625892a7dc8a46389bfdd4d4
+    text_sha256: 27beddf64b3906c0d8e607c9f7f8fc8b230c9c64c4714df7bbb3c69793a247a9
+  - file: kvkk_kanun_6698.pdf
+    title: "6698 sayılı Kişisel Verilerin Korunması Kanunu (7499 sayılı Kanun değişiklikleriyle işlenmiş metin, 21 sayfalık çıktı)"
+    publisher: "Turkish legislation (public)"
+    url: null
+    n_pages: 21
+    size_mb: 0.47
+    bytes_sha256: 1ad27253b0068d4c3d991b92b68c6bc1104439430160f4350a3f04fbb211f2b5
+    text_sha256: ba94017b5fec4338c72a6830a9f5c4f920f28ad4cc3cba81f7e8c1e2e70fcc1d
+    manual_hint: "Obtain the consolidated Turkish text of Law No. 6698 (as amended by Law No. 7499, March 2024) from an official source (e.g. kvkk.gov.tr or mevzuat.gov.tr); the reference file is a 21-page PDF printout. Pagination matters: gold labels are page numbers."
+  - file: kvkk_mobil_iletisim_rehberi.pdf
+    title: "KVKK — Mobil Elektronik Haberleşme Hizmetleri Kapsamında Kişisel Verilerin İşlenmesine İlişkin İyi Uygulamalar Rehberi (Aralık 2026)"
+    publisher: "KVKK (public guide)"
+    url: null
+    n_pages: 147
+    size_mb: 3.63
+    bytes_sha256: 2812e991bbe5f0b0b333683073f3f2d9fc6ec6201288cec3093d812deb1ef62c
+    text_sha256: 8a7304bf3f7729bdd85496880b39b3bfcd8644ca50b7d19be495de53ce0bfb0a
+    manual_hint: "Obtain the KVKK 'Good Practices Guide on Processing of Personal Data within Mobile Electronic Communications Services' (Dec 2026) from kvkk.gov.tr; the reference file has 147 pages. This file is a distractor document (no gold labels point to it) but it is part of the 2867-chunk corpus."
+  - file: lora_low_rank_adaptation.pdf
+    title: "Hu et al., 2021 — LoRA (arXiv v2)"
+    publisher: "arXiv"
+    url: "https://arxiv.org/pdf/2106.09685v2"
+    n_pages: 26
+    size_mb: 1.61
+    bytes_sha256: e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a
+    text_sha256: 7febf555da364972c5d707a337223579eaa838e6edd38aac410c111be630f23a
+  - file: qlora_efficient_finetuning.pdf
+    title: "Dettmers et al., 2023 — QLoRA (arXiv v1)"
+    publisher: "arXiv"
+    url: "https://arxiv.org/pdf/2305.14314v1"
+    n_pages: 26
+    size_mb: 1.07
+    bytes_sha256: 33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1
+    text_sha256: 3cc0ab01a0e64622f3c597392b44b9ea75904cb77df147c5ea433a7bfc1f993b
+  - file: rag_lewis2020.pdf
+    title: "Lewis et al., 2020 — Retrieval-Augmented Generation (arXiv v4)"
+    publisher: "arXiv"
+    url: "https://arxiv.org/pdf/2005.11401v4"
+    n_pages: 19
+    size_mb: 0.89
+    bytes_sha256: 23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233
+    text_sha256: 946049fac54bcefa8d8a45727b8f18fdaafd3711f13547a3a41a94dd4a8183e0
+  - file: tcmb_enflasyon_raporu_2026_4.pdf
+    title: "TCMB Enflasyon Raporu 2026-IV (CBRT Inflation Report 2026-IV)"
+    publisher: "TCMB (public report)"
+    url: "https://www.tcmb.gov.tr/wps/wcm/connect/77e51296-e41a-4874-9ca0-3c2f466f66c8/enf26_iv_tam.pdf?MOD=AJPERES"
+    n_pages: 67
+    size_mb: 2.58
+    bytes_sha256: b20d58d8c322c9ce6634f8fe4ed4f6fd5c48ed08336e6c7a2664e2239b8c1222
+    text_sha256: 293d5ec726772eaf88fe8383daf11750afe49c0cd0a7d717569de63b38ff7ab8

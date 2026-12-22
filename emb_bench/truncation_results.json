@@ -1,0 +1,585 @@
+{
+  "minilm-l12": {
+    "tokenizer": "TokenizersBackend",
+    "tokenizer_model_max_length": 128,
+    "limit_kaynagi": "SentenceTransformer.max_seq_length",
+    "max_seq": 128,
+    "n_chunks": 2867,
+    "token_mean": 131.2,
+    "token_median": 125,
+    "token_p95": 183,
+    "token_max": 404,
+    "kirpilan_chunk_adet": 1179,
+    "kirpilan_chunk_pct": 41.12,
+    "kaybolan_token_pct": 8.06,
+    "ort_kayip_token_kirpilan_chunkta": 25.7,
+    "cevap_gorunur_any": 24,
+    "cevap_gorunur_all": 24,
+    "n_soru": 25,
+    "chunk_sinirina_tasan_cipa": 1,
+    "per_question": {
+      "q01": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q02": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q03": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q04": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q05": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q06": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q07": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q08": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q09": {
+        "any": false,
+        "all": false,
+        "n_anchor": 1
+      },
+      "q10": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q11": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q12": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q13": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q14": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q15": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q16": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q17": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q18": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q19": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q20": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q21": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q22": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q23": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q24": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q25": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      }
+    }
+  },
+  "e5-base": {
+    "tokenizer": "XLMRobertaTokenizer",
+    "tokenizer_model_max_length": 512,
+    "limit_kaynagi": "SentenceTransformer.max_seq_length",
+    "max_seq": 512,
+    "n_chunks": 2867,
+    "token_mean": 133.2,
+    "token_median": 127,
+    "token_p95": 185,
+    "token_max": 406,
+    "kirpilan_chunk_adet": 0,
+    "kirpilan_chunk_pct": 0.0,
+    "kaybolan_token_pct": 0.0,
+    "ort_kayip_token_kirpilan_chunkta": 0,
+    "cevap_gorunur_any": 25,
+    "cevap_gorunur_all": 25,
+    "n_soru": 25,
+    "chunk_sinirina_tasan_cipa": 1,
+    "per_question": {
+      "q01": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q02": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q03": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q04": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q05": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q06": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q07": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q08": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q09": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q10": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q11": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q12": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q13": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q14": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q15": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q16": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q17": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q18": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q19": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q20": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q21": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q22": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q23": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q24": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q25": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      }
+    }
+  },
+  "bge-m3": {
+    "tokenizer": "XLMRobertaTokenizer",
+    "tokenizer_model_max_length": 8192,
+    "limit_kaynagi": "SentenceTransformer.max_seq_length",
+    "max_seq": 8192,
+    "n_chunks": 2867,
+    "token_mean": 131.2,
+    "token_median": 125,
+    "token_p95": 183,
+    "token_max": 404,
+    "kirpilan_chunk_adet": 0,
+    "kirpilan_chunk_pct": 0.0,
+    "kaybolan_token_pct": 0.0,
+    "ort_kayip_token_kirpilan_chunkta": 0,
+    "cevap_gorunur_any": 25,
+    "cevap_gorunur_all": 25,
+    "n_soru": 25,
+    "chunk_sinirina_tasan_cipa": 1,
+    "per_question": {
+      "q01": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q02": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q03": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q04": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q05": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q06": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q07": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q08": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q09": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q10": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q11": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q12": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q13": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q14": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q15": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q16": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q17": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q18": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q19": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q20": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q21": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q22": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q23": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q24": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q25": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      }
+    }
+  },
+  "openai-3-small": {
+    "tokenizer": "tiktoken cl100k_base",
+    "limit_kaynagi": "config (API dokumani)",
+    "max_seq": 8191,
+    "n_chunks": 2867,
+    "token_mean": 170.4,
+    "token_median": 182,
+    "token_p95": 239,
+    "token_max": 409,
+    "kirpilan_chunk_adet": 0,
+    "kirpilan_chunk_pct": 0.0,
+    "kaybolan_token_pct": 0.0,
+    "ort_kayip_token_kirpilan_chunkta": 0,
+    "cevap_gorunur_any": 25,
+    "cevap_gorunur_all": 25,
+    "n_soru": 25,
+    "chunk_sinirina_tasan_cipa": 1,
+    "per_question": {
+      "q01": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q02": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q03": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q04": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q05": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q06": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q07": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q08": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q09": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q10": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q11": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q12": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q13": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q14": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q15": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q16": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q17": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q18": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q19": {
+        "any": true,
+        "all": true,
+        "n_anchor": 2
+      },
+      "q20": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q21": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q22": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q23": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q24": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      },
+      "q25": {
+        "any": true,
+        "all": true,
+        "n_anchor": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "encode_s": 18.73,
+  "wait_s": 0.0,
+  "api_tokens": 488528,
+  "runs": 1,
+  "peak_rss_mb": 225.0,
+  "model_id": "openai-3-small",
+  "device": "api",
+  "power": "AC",
+  "batch_size": 128,
+  "load_s": 0.25,
+  "n_chunks": 2867,
+  "index_mb": 22.69,
+  "vektor_mb_teorik": 17.61,
+  "chunk_per_s_net": 153.07,
+  "chunk_per_s_toplam": 153.07,
+  "maliyet_usd": 0.00977
+}

@@ -1,0 +1,55 @@
+{
+  "chunks_jsonl_sha256": "7df8c4f6ab871fbf08dd22895e2dad83cac39767bcd87c270427f60d831c8520",
+  "chunk_count": 2867,
+  "chunk_size_chars": 500,
+  "chunker": "chunk_fixed (overlap=0)",
+  "k": 5,
+  "test_set_sha256": "a49053c5ba225e379dcc5c1eb35aa1b84f13bce2a239860888313827a5971a47",
+  "n_answerable": 25,
+  "answerable_by_lang": {
+    "tr": 16,
+    "en": 9
+  },
+  "unreachable_gold_questions": [],
+  "pdf_sha256": {
+    "attention_is_all_you_need.pdf": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+    "chinchilla_compute_optimal.pdf": "3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+    "gpt3_few_shot_learners.pdf": "97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
+    "instructgpt_rlhf.pdf": "c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+    "kvkk_gerekce_ve_terimler_sozlugu.pdf": "755b860d4db1d7ae383f8d6b6a88cb28fdde60a40e276401ddfe9ea78c9025df",
+    "kvkk_hak_ve_yukumlulukler.pdf": "acabd82625ae8236e979dbb31c453d7aa094d26c625892a7dc8a46389bfdd4d4",
+    "kvkk_kanun_6698.pdf": "1ad27253b0068d4c3d991b92b68c6bc1104439430160f4350a3f04fbb211f2b5",
+    "kvkk_mobil_iletisim_rehberi.pdf": "2812e991bbe5f0b0b333683073f3f2d9fc6ec6201288cec3093d812deb1ef62c",
+    "lora_low_rank_adaptation.pdf": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+    "qlora_efficient_finetuning.pdf": "33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+    "rag_lewis2020.pdf": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+    "tcmb_enflasyon_raporu_2026_4.pdf": "b20d58d8c322c9ce6634f8fe4ed4f6fd5c48ed08336e6c7a2664e2239b8c1222"
+  },
+  "env": {
+    "python": "3.12.12",
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "cpu": "Apple M4",
+    "ram_bytes": 17179869184,
+    "device_plan": "mps (Apple GPU) varsa, aksi halde cpu; gecikme cpu ve mps ayri raporlanir",
+    "libs": {
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "chromadb": "1.5.9",
+      "tiktoken": "0.14.0",
+      "pypdf": "7.4.2",
+      "numpy": "2.5.5"
+    }
+  },
+  "decision_rule_sha256": "8f64c3def04adc6179179d5e99f4d7a78d36d36a9319ca1fd0bd1c77b8098661",
+  "decision_rule_written_utc": "2026-12-22T13:04:22+00:00",
+  "model_revisions": {
+    "paraphrase-multilingual-MiniLM-L12-v2": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42 (yerel onbellek)",
+    "intfloat/multilingual-e5-base": "d128750597153bb5987e10b1c3493a34e5a4502a",
+    "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181",
+    "openai/text-embedding-3-small": "API (surum sabitlenemez; cagri tarihi rapora yazilacak)"
+  },
+  "faz8_report_sha256": "96e44adb1d588222bcc0104b2197df27dc2632f04ac7bab6cbf1e0b0054e7930",
+  "faz8_decision": "e5-base (DECISION_RULE esitlik sirasi: p95 gecikme)",
+  "faz8_blog_sha256": "c68067a811008d0ca4d4eaa6fcbbeee6feb27205e9404c16fd7f9016bc845888"
+}

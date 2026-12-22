@@ -1,0 +1,32 @@
+{
+ "minilm-l12": {
+  "hit_birincil": 9,
+  "hit_alternatif_etiketli(duyarlilik)": 9,
+  "hit@5": 0.36,
+  "hit@5_duyarlilik": 0.36
+ },
+ "e5-base": {
+  "hit_birincil": 15,
+  "hit_alternatif_etiketli(duyarlilik)": 17,
+  "hit@5": 0.6,
+  "hit@5_duyarlilik": 0.68
+ },
+ "bge-m3": {
+  "hit_birincil": 18,
+  "hit_alternatif_etiketli(duyarlilik)": 20,
+  "hit@5": 0.72,
+  "hit@5_duyarlilik": 0.8
+ },
+ "openai-3-small": {
+  "hit_birincil": 15,
+  "hit_alternatif_etiketli(duyarlilik)": 17,
+  "hit@5": 0.6,
+  "hit@5_duyarlilik": 0.68
+ },
+ "bm25": {
+  "hit_birincil": 14,
+  "hit_alternatif_etiketli(duyarlilik)": 15,
+  "hit@5": 0.56,
+  "hit@5_duyarlilik": 0.6
+ }
+}

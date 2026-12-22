@@ -1,0 +1,171 @@
+{
+  "minilm-l12@cpu": {
+    "n": 500,
+    "retry_nedeniyle_atlanan": 0,
+    "embed_ms": {
+      "p50": 5.295,
+      "p95": 6.669,
+      "max": 9.596
+    },
+    "search_ms": {
+      "p50": 0.088,
+      "p95": 0.1,
+      "max": 0.135
+    },
+    "total_ms": {
+      "p50": 5.381,
+      "p95": 6.769,
+      "p99": 7.72,
+      "max": 9.696
+    }
+  },
+  "minilm-l12@mps": {
+    "n": 500,
+    "retry_nedeniyle_atlanan": 0,
+    "embed_ms": {
+      "p50": 5.928,
+      "p95": 6.525,
+      "max": 11.413
+    },
+    "search_ms": {
+      "p50": 0.047,
+      "p95": 0.076,
+      "max": 0.201
+    },
+    "total_ms": {
+      "p50": 5.978,
+      "p95": 6.571,
+      "p99": 8.446,
+      "max": 11.492
+    }
+  },
+  "e5-base@cpu": {
+    "n": 500,
+    "retry_nedeniyle_atlanan": 0,
+    "embed_ms": {
+      "p50": 15.141,
+      "p95": 19.305,
+      "max": 22.803
+    },
+    "search_ms": {
+      "p50": 0.15,
+      "p95": 0.167,
+      "max": 0.21
+    },
+    "total_ms": {
+      "p50": 15.297,
+      "p95": 19.453,
+      "p99": 21.168,
+      "max": 22.952
+    }
+  },
+  "e5-base@mps": {
+    "n": 500,
+    "retry_nedeniyle_atlanan": 0,
+    "embed_ms": {
+      "p50": 10.56,
+      "p95": 26.935,
+      "max": 85.593
+    },
+    "search_ms": {
+      "p50": 0.132,
+      "p95": 0.455,
+      "max": 0.72
+    },
+    "total_ms": {
+      "p50": 10.673,
+      "p95": 27.309,
+      "p99": 53.581,
+      "max": 85.75
+    }
+  },
+  "bge-m3@cpu": {
+    "n": 500,
+    "retry_nedeniyle_atlanan": 0,
+    "embed_ms": {
+      "p50": 46.904,
+      "p95": 62.237,
+      "max": 79.248
+    },
+    "search_ms": {
+      "p50": 0.198,
+      "p95": 0.225,
+      "max": 0.291
+    },
+    "total_ms": {
+      "p50": 47.109,
+      "p95": 62.424,
+      "p99": 64.636,
+      "max": 79.492
+    }
+  },
+  "bge-m3@mps": {
+    "n": 500,
+    "retry_nedeniyle_atlanan": 0,
+    "embed_ms": {
+      "p50": 28.88,
+      "p95": 34.353,
+      "max": 101.681
+    },
+    "search_ms": {
+      "p50": 0.203,
+      "p95": 0.262,
+      "max": 0.576
+    },
+    "total_ms": {
+      "p50": 29.082,
+      "p95": 34.571,
+      "p99": 42.039,
+      "max": 101.899
+    }
+  },
+  "openai-3-small@-": {
+    "n": 500,
+    "retry_nedeniyle_atlanan": 0,
+    "embed_ms": {
+      "p50": 337.177,
+      "p95": 609.176,
+      "max": 2202.614
+    },
+    "search_ms": {
+      "p50": 1.226,
+      "p95": 1.484,
+      "max": 2.798
+    },
+    "total_ms": {
+      "p50": 338.341,
+      "p95": 610.415,
+      "p99": 922.707,
+      "max": 2203.855
+    }
+  },
+  "bm25@-": {
+    "n": 500,
+    "retry_nedeniyle_atlanan": 0,
+    "embed_ms": {
+      "p50": 0.004,
+      "p95": 0.009,
+      "max": 0.045
+    },
+    "search_ms": {
+      "p50": 2.474,
+      "p95": 4.587,
+      "max": 6.789
+    },
+    "total_ms": {
+      "p50": 2.477,
+      "p95": 4.594,
+      "p99": 5.076,
+      "max": 6.796
+    },
+    "guc": "BATARYA"
+  },
+  "_kosul": {
+    "reps": 20,
+    "warmup": 5,
+    "n_soru": 25,
+    "power": "AC",
+    "k": 5,
+    "arama": "numpy tam cosine (argpartition top-5)"
+  }
+}

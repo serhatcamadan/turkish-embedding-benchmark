@@ -1,0 +1,70 @@
+# Model farki KODDA degil burada. Yeni model = yeni [[model]] blogu.
+# kind: local (sentence-transformers) | api | bm25
+# normalize_in_code: true ise vektor kodda L2-normalize edilir (cosine = dot).
+# price_per_1m_tokens: USD; yerel modeller 0.
+
+[[model]]
+id = "minilm-l12"
+role = "kontrol"
+kind = "local"
+name = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+revision = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+dim = 384
+max_seq = 128
+query_prefix = ""
+passage_prefix = ""
+normalize_in_code = true
+price_per_1m_tokens = 0.0
+
+[[model]]
+id = "e5-base"
+kind = "local"
+name = "intfloat/multilingual-e5-base"
+revision = "d128750597153bb5987e10b1c3493a34e5a4502a"
+dim = 768
+max_seq = 512
+query_prefix = "query: "
+passage_prefix = "passage: "
+normalize_in_code = true
+price_per_1m_tokens = 0.0
+
+[[model]]
+id = "bge-m3"
+kind = "local"
+name = "BAAI/bge-m3"
+revision = "5617a9f61b028005a4858fdac845db406aefb181"
+dim = 1024
+max_seq = 8192
+query_prefix = ""
+passage_prefix = ""
+normalize_in_code = true
+dense_only = true
+price_per_1m_tokens = 0.0
+
+[[model]]
+id = "openai-3-small"
+kind = "api"
+name = "text-embedding-3-small"
+revision = "api (tarih rapora yazilir)"
+dim = 1536
+max_seq = 8191
+query_prefix = ""
+passage_prefix = ""
+normalize_in_code = false   # API zaten L2-normalize doner
+price_per_1m_tokens = 0.02
+
+[[model]]
+id = "bm25"
+role = "embedding-siz referans"
+kind = "bm25"
+name = "rank-bm25 BM25Okapi"
+revision = "rank-bm25==0.2.2"
+dim = 0
+max_seq = 0
+query_prefix = ""
+passage_prefix = ""
+normalize_in_code = false
+k1 = 1.5
+b = 0.75
+tokenizer = "bm25_tok.py: NFC, İ->i, lower, ı->i, \\w+ (madde numarasi ve sayilar korunur); v1 (hatali): lower + \\w+"
+price_per_1m_tokens = 0.0

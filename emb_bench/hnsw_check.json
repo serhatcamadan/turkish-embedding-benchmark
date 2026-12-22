@@ -1,0 +1,46 @@
+{
+ "model": "e5-base",
+ "n_soru": 25,
+ "chunk_sayisi": 2867,
+ "k": 5,
+ "chroma_config": "{'hnsw': {'space': 'cosine', 'ef_construction': 100, 'ef_search': 100, 'max_neighbors': 16, 'resize_factor': 1.2, 'sync_threshold': 1000}, 'spann': None, 'embedding_function': <chromadb.api.types.DefaultEmbeddingFunction object at 0x1115a1850>}",
+ "ayni_top5_liste_sirasiyla": 24,
+ "ayni_top5_kume": 24,
+ "ort_ortusme@5": 0.968,
+ "exact": {
+  "hit@5": 0.6,
+  "recall@5": 0.6,
+  "mrr": 0.3593
+ },
+ "hnsw": {
+  "hit@5": 0.6,
+  "recall@5": 0.6,
+  "mrr": 0.3593
+ },
+ "farkli_sorular": [
+  {
+   "question_id": "q03",
+   "ayni_liste": false,
+   "ayni_kume": false,
+   "ortusme@5": 1,
+   "exact": [
+    "attention_is_all_you_need#0009",
+    "attention_is_all_you_need#0008",
+    "lora_low_rank_adaptation#0031",
+    "attention_is_all_you_need#0055",
+    "kvkk_mobil_iletisim_rehberi#0041"
+   ],
+   "hnsw": [
+    "kvkk_mobil_iletisim_rehberi#0041",
+    "kvkk_mobil_iletisim_rehberi#0042",
+    "tcmb_enflasyon_raporu_2026_4#0301",
+    "tcmb_enflasyon_raporu_2026_4#0305",
+    "kvkk_mobil_iletisim_rehberi#0040"
+   ],
+   "max_skor_farki": 0.0,
+   "hit_exact": 0,
+   "hit_hnsw": 0
+  }
+ ],
+ "maks_skor_farki": 1e-06
+}

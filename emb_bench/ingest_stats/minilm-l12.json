@@ -1,0 +1,17 @@
+{
+  "encode_s": 18.826,
+  "wait_s": 0.0,
+  "api_tokens": 0,
+  "runs": 1,
+  "peak_rss_mb": 1210.0,
+  "model_id": "minilm-l12",
+  "device": "cpu",
+  "power": "AC",
+  "batch_size": 32,
+  "load_s": 5.19,
+  "n_chunks": 2867,
+  "index_mb": 6.95,
+  "vektor_mb_teorik": 4.4,
+  "chunk_per_s_net": 152.29,
+  "chunk_per_s_toplam": 152.29
+}

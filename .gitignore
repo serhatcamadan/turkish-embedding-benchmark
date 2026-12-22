@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# source documents are copyrighted and not distributed (see sources.yaml, scripts/download_sources.py)
+data/*
+!data/README.md
+*.pdf
+
+# derived artifacts that contain source text or vectors
+emb_bench/chunks.jsonl
+emb_bench/chunks_short.jsonl
+emb_bench/index/
+emb_bench/_backup_bm25_v1/bm25/
+*.pkl
+chroma_db/
+
+# macOS
+.DS_Store

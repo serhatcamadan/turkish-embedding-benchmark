@@ -1,0 +1,17 @@
+{
+  "encode_s": 75.526,
+  "wait_s": 0.0,
+  "api_tokens": 0,
+  "runs": 1,
+  "peak_rss_mb": 2068.0,
+  "model_id": "e5-base",
+  "device": "cpu",
+  "power": "AC",
+  "batch_size": 32,
+  "load_s": 4.49,
+  "n_chunks": 2867,
+  "index_mb": 12.2,
+  "vektor_mb_teorik": 8.81,
+  "chunk_per_s_net": 37.96,
+  "chunk_per_s_toplam": 37.96
+}
